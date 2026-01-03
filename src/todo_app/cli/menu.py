@@ -1,6 +1,7 @@
 import sys
 from ..services.todo_service import TodoService
 
+
 class CLIHandler:
     def __init__(self, service: TodoService):
         self.service = service
@@ -36,7 +37,7 @@ class CLIHandler:
                 else:
                     print("Error: Invalid selection. Please enter a number between 1 and 6.")
             except Exception as e:
-                print(f"Error: {str(e)}")
+                print(f"Error: {e}")
 
     def view_tasks(self):
         tasks = self.service.get_all_tasks()
@@ -63,7 +64,8 @@ class CLIHandler:
             return
 
         task_id = self._get_id_input()
-        if task_id is None: return
+        if task_id is None:
+            return
 
         try:
             task = self.service.get_task_by_id(task_id)
@@ -75,7 +77,7 @@ class CLIHandler:
             self.service.update_task(task_id, new_title, new_desc)
             print("Success: Task updated.")
         except KeyError as e:
-            print(f"Error: {str(e).strip(\"'\")}")
+            print(f"Error: {str(e).strip('\"')}")
 
     def delete_task(self):
         tasks = self.service.get_all_tasks()
@@ -84,13 +86,14 @@ class CLIHandler:
             return
 
         task_id = self._get_id_input()
-        if task_id is None: return
+        if task_id is None:
+            return
 
         try:
             self.service.delete_task(task_id)
             print("Success: Task deleted.")
         except KeyError as e:
-            print(f"Error: {str(e).strip(\"'\")}")
+            print(f"Error: {str(e).strip('\"')}")
 
     def toggle_task(self):
         tasks = self.service.get_all_tasks()
@@ -99,14 +102,15 @@ class CLIHandler:
             return
 
         task_id = self._get_id_input()
-        if task_id is None: return
+        if task_id is None:
+            return
 
         try:
             task = self.service.toggle_task_completion(task_id)
             status = "Completed" if task.is_completed else "Incomplete"
             print(f"Success: Task {task_id} is now {status}.")
         except KeyError as e:
-            print(f"Error: {str(e).strip(\"'\")}")
+            print(f"Error: {str(e).strip('\"')}")
 
     def _get_id_input(self) -> int | None:
         val = input("Enter Task ID: ").strip()
